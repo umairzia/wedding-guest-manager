@@ -30,7 +30,8 @@ function formatDate(date, tz, pattern) {
     .replace('HH', p.hour).replace('mm', p.minute).replace('ss', p.second);
 }
 
-function parseDate(str, tz) {
+// Returns milliseconds; callers wrap them in the script's own Date type.
+function parseDateMs(str, tz) {
   const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})$/.exec(str);
   if (!m) throw new Error('Unparseable date: ' + str);
   const wall = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]);
@@ -40,7 +41,7 @@ function parseDate(str, tz) {
     const asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
     guess += wall - asUtc;
   }
-  return new Date(guess);
+  return guess;
 }
 
 const isDateFormat = (f) => /yy|dd/i.test(f || '');
@@ -115,14 +116,15 @@ class Sheet {
     if (typeof cell.v === 'number' && isDateFormat(cell.f)) {
       const d = new Date(Math.round(cell.v * DAY_MS) + EPOCH_MS);
       const wall = d.toISOString().slice(0, 19).replace('T', ' ');
-      return parseDate(wall, this.ss.tz);
+      // Dates must come from the script's own sandbox so `instanceof Date` works, as in Apps Script.
+      return new this.ss.ScriptDate(parseDateMs(wall, this.ss.tz));
     }
     return cell.v;
   }
   write(r, c, v) {
     const cell = this.cell(r, c);
     if (v === null || v === undefined) v = '';
-    if (v instanceof Date) {
+    if (v instanceof Date || v instanceof this.ss.ScriptDate) {
       const p = tzParts(v, this.ss.tz);
       v = (Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second) - EPOCH_MS) / DAY_MS;
     } else if (typeof v === 'string') {
@@ -187,7 +189,7 @@ class Sheet {
 }
 
 class Spreadsheet {
-  constructor(tz) { this.tz = tz; this.sheets = [new Sheet(this, 'Sheet1')]; }
+  constructor(tz) { this.tz = tz; this.ScriptDate = Date; this.sheets = [new Sheet(this, 'Sheet1')]; }
   getName() { return 'Test wedding sheet'; }
   getUrl() { return 'https://docs.google.com/spreadsheets/d/TEST/edit'; }
   getId() { return 'TEST'; }
@@ -270,7 +272,7 @@ export function createGas({ tz = 'Asia/Karachi' } = {}) {
     },
     Utilities: {
       formatDate,
-      parseDate: (s, tz) => parseDate(s, tz),
+      parseDate: (s, tz) => new ss.ScriptDate(parseDateMs(s, tz)),
       DigestAlgorithm: { MD5: 'md5' },
       Charset: { UTF_8: 'utf8' },
       computeDigest: (alg, text) => Array.from(crypto.createHash(alg).update(text, 'utf8').digest()).map((b) => (b > 127 ? b - 256 : b)),
@@ -288,6 +290,7 @@ export function createGas({ tz = 'Asia/Karachi' } = {}) {
   };
 
   const context = vm.createContext(globals);
+  ss.ScriptDate = vm.runInContext('Date', context);
   const code = fs.readFileSync(new URL('../../apps-script/Code.gs', import.meta.url), 'utf8');
   vm.runInContext(code, context, { filename: 'Code.gs' });
 

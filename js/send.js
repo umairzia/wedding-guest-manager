@@ -5,31 +5,15 @@ import * as store from './store.js';
 import * as images from './images.js';
 import { enqueue } from './sync.js';
 import { modal } from './ui.js';
-import { esc, fd, localYmd, title, waNumber } from './util.js';
+import { alreadySentText, message, waLink } from './message.js';
+import { esc, title } from './util.js';
 
 const PENDING_KEY = 'wgm-pending-send';
 
 /** Events for this guest within the current event filter ('' = all of the guest's events). */
 export const scopeEvents = (c, g, scope) => c.invited(g, scope);
 
-/** Same wording as the old app. */
-export function message(w, g, evs) {
-  const lines = evs.map((e) => `• ${e.name} – ${fd(e.date)}${e.venue ? ', ' + e.venue : ''}`).join('\n');
-  return `Assalam-o-Alaikum ${g.name},\nYou and your family (${g.members}) are warmly invited to the wedding of ${title(w)}.\n\n${lines}\n\nYour presence will make our joy complete.`;
-}
-
-export const waLink = (w, g, evs) => 'https://wa.me/' + waNumber(g.phone, w.cc) + '?text=' + encodeURIComponent(message(w, g, evs));
-
-/** "Already sent on 12-Nov-2026 by WhatsApp text. Send again?" or '' if nothing in scope was sent. */
-export function alreadySentText(c, g, evs) {
-  const sent = evs.filter((e) => c.inv(g.id, e.id).sent);
-  if (!sent.length) return '';
-  const latest = sent.map((e) => c.inv(g.id, e.id)).sort((a, b) => String(b.lastSent || '').localeCompare(String(a.lastSent || '')))[0];
-  const who = sent.length === evs.length ? 'Already sent' : sent.map((e) => e.name || 'Event').join(', ') + ' already sent';
-  const when = latest.lastSent ? ' on ' + fd(localYmd(latest.lastSent)) : ' (date not recorded)';
-  const how = latest.channel ? ' by ' + latest.channel : '';
-  return `${who}${when}${how}. Send again?`;
-}
+export { message, waLink };
 
 function guestContext(gid, scope) {
   const g = store.guest(gid);
@@ -49,7 +33,7 @@ export function recordSend({ c, g, w, evs }, channel, action, text) {
 }
 
 function confirmAgain(x, go) {
-  const warn = alreadySentText(x.c, x.g, x.evs);
+  const warn = alreadySentText(x.evs, (eid) => x.c.inv(x.g.id, eid));
   if (!warn) return go();
   modal({
     title: 'Already sent', body: `<p>${esc(warn)}</p>`,

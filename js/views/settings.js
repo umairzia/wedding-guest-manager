@@ -53,7 +53,7 @@ function deviceCard() {
   <div class="g2"><div><label for="dn">Device name (shown in the sheet)</label><input type="text" id="dn" value="${esc(cn.device || '')}" data-chg="devName"></div>
   <div><label for="th">Appearance</label><select id="th" data-chg="theme"><option value="auto" ${theme === 'auto' ? 'selected' : ''}>Same as this device</option><option value="light" ${theme === 'light' ? 'selected' : ''}>Light</option><option value="dark" ${theme === 'dark' ? 'selected' : ''}>Dark</option></select></div></div>
   <p>Connected sheet: ${info && info.sheetUrl ? `<a href="${esc(info.sheetUrl)}" target="_blank" rel="noopener">${esc(info.sheetName)}</a>` : '<span class="mu">checking…</span>'}<br>
-  Last synced: ${sync.state.lastSync ? fdt(sync.state.lastSync) : 'not yet'} · Changes waiting: ${sync.pendingCount()}</p>
+  Last synced: <span id="devLast">${sync.state.lastSync ? fdt(sync.state.lastSync) : 'not yet'}</span> · Changes waiting: <span id="devWait">${sync.pendingCount()}</span></p>
   <label for="np">New passcode (only if you changed it in the sheet)</label><div class="inl"><input type="password" id="np" autocomplete="off"><button data-act="newPass">Save passcode</button></div>
   <p><button class="p" data-act="syncNow">Sync now</button> <button class="d" data-act="disconnect">Disconnect this device</button></p></div>`;
 }

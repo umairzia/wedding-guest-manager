@@ -9,7 +9,7 @@ const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/print.css',
   'icons/icon.svg', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'js/main.js', 'js/actions.js', 'js/api.js', 'js/conn.js', 'js/current.js', 'js/db.js', 'js/images.js',
-  'js/importer.js', 'js/print.js', 'js/send.js', 'js/state.js', 'js/store.js', 'js/sync.js', 'js/ui.js', 'js/util.js',
+  'js/importer.js', 'js/message.js', 'js/print.js', 'js/send.js', 'js/state.js', 'js/store.js', 'js/sync.js', 'js/ui.js', 'js/util.js',
   'js/views/confirmed.js', 'js/views/connect.js', 'js/views/dashboard.js', 'js/views/guests.js',
   'js/views/invitations.js', 'js/views/invitelist.js', 'js/views/sentrecords.js', 'js/views/settings.js'
 ];
