@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shaadi Guests">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#9b1b30">
+<meta name="format-detection" content="telephone=no">
+<meta name="referrer" content="no-referrer">
+<title>Wedding Guest Manager</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+<header><div class="top">
+<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 58V30a24 24 0 0 1 48 0v28" fill="none" stroke="#e8a317" stroke-width="4"/><circle cx="26" cy="38" r="9" fill="none" stroke="#fff" stroke-width="3"/><circle cx="38" cy="38" r="9" fill="none" stroke="#e8a317" stroke-width="3"/><path d="M32 12c4 5 4 8 0 11-4-3-4-6 0-11z" fill="#e8a317"/></svg>
+<div><h1>Wedding Guest Manager</h1><small id="sub">Shaadi guest list, invitations and confirmations</small></div>
+<div class="sel"><select id="ws" aria-label="Select wedding" hidden></select><button id="nw" type="button" hidden>New wedding</button><button id="sv" type="button" hidden>Sync now</button><button id="ex" type="button" hidden>Exit</button><button id="st" type="button" class="pill" hidden aria-live="polite"></button></div></div></header>
+<main class="lay"><nav id="nav" aria-label="Sections" hidden></nav><div id="v"><div class="card" style="text-align:center"><p>Opening…</p></div></div></main>
+<footer>Developed By Ayyaz Masood Khan</footer>
+<div id="pa"></div>
+<div id="modal" hidden></div>
+<div id="toast" role="status" hidden></div>
+<noscript><p style="padding:16px">This app needs JavaScript turned on.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
