@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shaadi Guests"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#9b1b30"><meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239b1b30'/%3E%3Ccircle cx='26' cy='38' r='9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='38' cy='38' r='9' fill='none' stroke='%23e8a317' stroke-width='3'/%3E%3Cpath d='M32 10c4 5 4 8 0 11-4-3-4-6 0-11z' fill='%23e8a317'/%3E%3C/svg%3E">
+<title>Wedding Guest Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f1;--card:#fff;--tx:#1d2b26;--mu:#5f6f68;--ac:#0f5a4a;--on:#fff;--gold:#e8a317;--rose:#b5294e;--bd:#d8e0da;--ok:#1b7a43;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111a17;--card:#1a2622;--tx:#eaf1ed;--mu:#9fb2a9;--ac:#3fb596;--on:#08221b;--gold:#f0b73a;--rose:#e8678a;--bd:#2f423b;--ok:#55c585}}
+:root[data-theme="dark"]{--bg:#111a17;--card:#1a2622;--tx:#eaf1ed;--mu:#9fb2a9;--ac:#3fb596;--on:#08221b;--gold:#f0b73a;--rose:#e8678a;--bd:#2f423b;--ok:#55c585}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0}
+header{background:var(--ac);color:var(--on);padding:14px 16px 20px;position:relative}
+header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:radial-gradient(circle at 8px 4px,var(--gold) 3px,transparent 3.5px) 0 0/16px 8px}
+.top{max-width:900px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.top svg{width:52px;height:52px;flex:none}.top h1{font-size:1.35rem;line-height:1.2}.top small{opacity:.85}
+.sel{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+main{max-width:900px;margin:auto;padding:16px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+nav button{flex:1;min-width:90px}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+button{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;cursor:pointer}
+button.p{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700}
+nav button.on{background:var(--gold);color:#2a1d00;border-color:var(--gold);font-weight:700}
+button.d{color:var(--rose);border-color:var(--rose)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+header button,header select{background:rgba(255,255,255,.15);color:var(--on);border-color:rgba(255,255,255,.5)}
+header select option{color:#111}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+label{display:block;font-size:.85rem;color:var(--mu);margin:8px 0 2px}
+input[type=text],input[type=number],input[type=date],input[type=tel],select,textarea{width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:2fr 1fr 2fr auto;gap:8px;align-items:center;margin-bottom:8px}
+.chk{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0}.chk label{display:flex;gap:6px;align-items:center;color:var(--tx);font-size:1rem;margin:0}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:2px 10px;border-radius:99px;border:1px solid var(--gold);background:transparent;font-size:.8rem}
+.chip.c{background:var(--ok);border-color:var(--ok);color:#fff}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;border-top:1px solid var(--bd);padding:10px 0;flex-wrap:wrap}
+.row:first-of-type{border-top:0}.mu{color:var(--mu);font-size:.9rem}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.stat{flex:1;min-width:110px;border:1px solid var(--bd);border-radius:10px;padding:8px 10px}
+.stat b{font:700 1.6rem Fraunces,serif;display:block}
+.empty{text-align:center;color:var(--mu);padding:24px}
+footer{text-align:center;color:var(--mu);font-size:.85rem;padding:18px 16px 28px}
+:root{--ac:#9b1b30;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ac:#c4304a;--on:#fff}}
+main.lay{max-width:1100px;display:flex;gap:16px;align-items:flex-start}
+main.lay nav{flex-direction:column;flex:none;width:176px;margin:0;position:sticky;top:8px;background:var(--ac);padding:10px;border-radius:14px}
+main.lay nav button{flex:none;width:100%;min-width:0;text-align:left;background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
+main.lay nav button.on{background:var(--gold);color:#2a1d00;border-color:var(--gold)}
+main.lay nav:after{content:"❀ ✿ ❁";color:var(--gold);text-align:center;letter-spacing:4px;margin-top:4px}
+@media (max-width:700px){main.lay{flex-direction:column;align-items:stretch}main.lay nav{width:100%;flex-direction:row;flex-wrap:wrap;position:static}main.lay nav button{flex:1;width:auto;min-width:90px}main.lay nav:after{display:none}}
+.hero{position:relative;border-radius:16px;padding:34px 16px 30px;color:#fff;text-align:center;overflow:hidden;margin-bottom:14px;border:2px solid var(--gold);background:radial-gradient(circle at 10% 20%,rgba(255,255,255,.12) 0 18px,transparent 19px),radial-gradient(circle at 90% 78%,rgba(255,255,255,.1) 0 28px,transparent 29px),linear-gradient(160deg,#7d1126,#b3202f 60%,#c9374f)}
+.hero:before,.hero:after{content:"❀ ✿ ❁ ✿ ❀";position:absolute;left:0;right:0;color:var(--gold);letter-spacing:10px}
+.hero:before{top:6px}.hero:after{bottom:6px}
+.hero h2{font-size:1.9rem;margin:8px 0 2px}
+.couple{display:flex;justify-content:center;align-items:center;gap:14px;margin:10px 0 4px}.couple .amp{font:700 2.2rem Fraunces,serif;color:var(--gold)}
+.ph{width:96px;height:96px;border-radius:50%;border:3px solid var(--gold);background:rgba(255,255,255,.15);display:grid;place-items:center;font:700 2.2rem Fraunces,serif;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--bd);border-top:4px solid var(--ac);border-radius:12px;padding:10px 12px}.tile b{font:700 1.7rem Fraunces,serif;color:var(--ac);display:block}
+.evc{border-left:5px solid var(--ac)}.evc:before{content:"✿";float:right;color:var(--gold);font-size:1.4rem}
+#pa{display:none}
+@media (max-width:600px){.g2{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}}
+.br{height:16px;display:flex;border-radius:8px;overflow:hidden;background:#eee;margin:3px 0 8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{body>*:not(#pa){display:none!important}
+#pa{display:grid;grid-template-columns:1fr 1fr;gap:14px;color:#3a1020;background:#fff;font-family:Fraunces,Georgia,serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.lb{border:3px double #b5294e;border-radius:16px;padding:16px 18px 12px;min-height:140px;break-inside:avoid;position:relative;background:linear-gradient(135deg,#fff,#fff4e0)}
+.lb:before{content:"❀ ✿ ❀";position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#fff;padding:0 8px;color:#e8a317;letter-spacing:5px}
+.lb:after{content:"✿";position:absolute;right:10px;bottom:4px;color:#b5294e;font-size:20pt;opacity:.45}
+.lb h4{margin:2px 0 4px;font-size:16pt;color:#0f5a4a}.lb .ad{white-space:pre-line;font-size:12pt;margin:4px 0}.lb small{color:#8a4b32}
+.rp{grid-column:1/3}.rp h2{color:#b5294e;text-align:center;margin:0}.rp h3{text-align:center;color:#0f5a4a;margin:2px 0 8px}.fl{text-align:center;color:#e8a317;font-size:20pt;letter-spacing:6px;border-bottom:3px solid #b5294e;padding-bottom:4px;margin-bottom:6px}
+.rp table td,.rp table th{padding:5px 4px;vertical-align:top}}
+
+html{-webkit-text-size-adjust:100%}body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+button,select,input,textarea,label{touch-action:manipulation}
+header{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+main,footer{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+input[type=text],input[type=number],input[type=tel],input[type=date],select,textarea{font-size:16px;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--mu) 50%),linear-gradient(135deg,var(--mu) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 12px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:30px}
+@media (pointer:coarse){button,select,input[type=text],input[type=number],input[type=tel]{min-height:44px}
+button{padding:10px 16px}.chip{padding:8px 14px;font-size:.9rem}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--ac)}.chk{gap:18px}.chk label{min-height:44px}
+main.lay nav button{min-height:48px}.row{padding:14px 0}}
+@media (min-width:1100px){main.lay{max-width:1280px}.top{max-width:1280px}main.lay nav{width:200px}}
+@media (min-width:701px) and (max-width:1000px){main.lay nav{width:150px}}
+@media print{@page{margin:12mm}}
+</style></head><body>
+<header><div class="top">
+<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 58V30a24 24 0 0 1 48 0v28" fill="none" stroke="#e8a317" stroke-width="4"/><circle cx="26" cy="38" r="9" fill="none" stroke="#fff" stroke-width="3"/><circle cx="38" cy="38" r="9" fill="none" stroke="#e8a317" stroke-width="3"/><path d="M32 12c4 5 4 8 0 11-4-3-4-6 0-11z" fill="#e8a317"/></svg>
+<div><h1>Wedding Guest Manager</h1><small id="sub">Shaadi guest list, invitations and confirmations</small></div>
+<div class="sel"><select id="ws" aria-label="Select wedding"></select><button id="nw">New wedding</button><button id="sv">Save</button><button id="ex">Exit</button><small id="st" style="width:100%;text-align:right"></small></div></div></header>
+<main class="lay"><nav id="nav"></nav><div id="v" style="flex:1;min-width:0;width:100%"></div></main>
+<footer>Developed By Ayyaz Masood Khan</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s);
+let S=null;try{S=JSON.parse(localStorage.getItem("wgm")||"null")}catch(e){}
+if(!S)S={weds:[],cur:null};
+const save=()=>{try{localStorage.setItem("wgm",JSON.stringify(S))}catch(e){}const s=document.getElementById("st");if(s)s.textContent="Autosaved "+stamp()};
+function stamp(){const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function backup(){try{localStorage.setItem("wgm_bak",JSON.stringify({t:new Date().toISOString(),d:S}))}catch(e){}}
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const W=()=>S.weds.find(w=>w.id===S.cur);
+let tab="dash",edit=null,evSel="";
+const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fd=d=>{if(!d)return "date not set";const p=d.split("-");return p[2]+"-"+MO[p[1]-1]+"-"+p[0]};
+const tabs=[["dash","Dashboard"],["guests","Guests"],["invite","Invitations"],["list","Invite list"],["confirmed","Confirmed"],["settings","Settings"]];
+
+function newWedding(){
+  const w={id:uid(),bride:"",groom:"",date:"",cc:"92",events:[{id:uid(),name:"Mehndi",date:"",loc:""},{id:uid(),name:"Barat",date:"",loc:""},{id:uid(),name:"Walima",date:"",loc:""}],guests:[]};
+  S.weds.push(w);S.cur=w.id;tab="settings";save();render();
+}
+$("#nw").onclick=newWedding;
+$("#ws").onchange=e=>{S.cur=e.target.value;edit=null;evSel="";save();render()};
+
+function render(){
+  if(!S.weds.length)return newWedding();
+  if(!W())S.cur=S.weds[0].id;
+  $("#ws").innerHTML=S.weds.map(w=>`<option value="${w.id}" ${w.id===S.cur?"selected":""}>${esc(title(w))}</option>`).join("");
+  $("#sub").textContent=title(W())+" · "+fd(W().date);
+  $("#nav").innerHTML=tabs.map(t=>`<button class="${tab===t[0]?"on":""}" onclick="tab='${t[0]}';render()">${t[1]}</button>`).join("");
+  $("#v").innerHTML=({dash:vDash,settings:vSet,guests:vGuests,invite:vInvite,list:vList,confirmed:vConf})[tab]();
+  if(tab==="guests"&&edit)window.scrollTo(0,0);
+}
+const title=w=>(w.bride||"Bride")+" & "+(w.groom||"Groom");
+
+function vSet(){
+  const w=W();
+  return `<div class="card"><h2>Wedding details</h2>
+  <div class="g2"><div><label>Name of bride</label><input type="text" value="${esc(w.bride)}" oninput="W().bride=this.value;upd()"></div>
+  <div><label>Name of groom</label><input type="text" value="${esc(w.groom)}" oninput="W().groom=this.value;upd()"></div>
+  <div><label>Date of marriage</label><input type="text" placeholder="dd-mmm-yyyy" value="${w.date?fd(w.date):""}" onchange="dt(this,v=>{W().date=v;upd()})"></div>
+  <div><label>Country code for WhatsApp (e.g. 92)</label><input type="text" value="${esc(w.cc)}" oninput="W().cc=this.value.replace(/\\D/g,'');save()"></div></div></div>
+  <div class="card"><h2>Events</h2><p class="mu">Add each function with its date and location. Guests are invited to these events.</p>
+  ${w.events.map(e=>`<div class="g3"><input type="text" placeholder="Event name" value="${esc(e.name)}" oninput="ev('${e.id}','name',this.value)">
+  <input type="text" placeholder="dd-mmm-yyyy" value="${e.date?fd(e.date):""}" onchange="dt(this,v=>ev('${e.id}','date',v))">
+  <input type="text" placeholder="Location / venue" value="${esc(e.loc)}" oninput="ev('${e.id}','loc',this.value)">
+  <button class="d" onclick="delEv('${e.id}')" aria-label="Remove event">Remove</button></div>`).join("")}
+  <button class="p" onclick="addEv()">Add event</button></div>
+  <div class="card"><h2>Bride and groom photos</h2><p class="mu">Shown on the dashboard of this wedding.</p><div class="g2">${phBox(w,"bimg","Bride")}${phBox(w,"gimg","Groom")}</div></div>
+  <div class="card"><h2>Copy from another wedding</h2><p class="mu">Create a new wedding that starts with the events and guest list of an earlier one, then edit everything. Confirmations and sent status start fresh, and event dates are cleared.</p><label>Copy from</label><select id="cf">${S.weds.map(x=>`<option value="${x.id}" ${x.id===w.id?"selected":""}>${esc(title(x))} · ${fd(x.date)}</option>`).join("")}</select><div class="chk"><label><input type="checkbox" id="ce" checked> Events (names and locations)</label><label><input type="checkbox" id="cg" checked> Guest list (names, members, contacts, addresses, events)</label><label><input type="checkbox" id="ci"> Invitation image</label></div><button class="p" onclick="copyWed()">Create new wedding from copy</button></div>
+  <div class="card"><h2>Invitation image</h2><p class="mu">Upload your invitation card image. It can be attached when you send on WhatsApp.</p>${w.img?`<img src="${w.img}" alt="Invitation card" style="max-width:220px;border-radius:10px;display:block;margin:8px 0">`:""}<input type="file" accept="image/*" onchange="loadImg(this)"> ${w.img?'<button class="d" onclick="rmImg()">Remove image</button>':""}</div>
+  <div class="card"><h2>Backup</h2><p class="mu">Records autosave on every change. A backup is made when you press Save, press Exit or leave the page. Last backup: ${bkTime()}</p><div style="margin-bottom:8px"><button class="p" onclick="fileBk()">Save backup file</button> <label class="mu" style="display:inline-block;margin:0"><span class="p" style="display:inline-block;padding:9px 14px;border-radius:8px;border:1px solid var(--bd);cursor:pointer;color:var(--tx);background:var(--card)">Restore from backup file</span><input type="file" accept=".json,application/json" style="display:none" onchange="fileRestore(this)"></label></div><p class="mu">Use the backup file to move your records between your iPad and laptop.</p><button onclick="copyBk()">Copy backup text</button> <button onclick="restoreBk()">Restore last backup</button> <button onclick="pasteBk()">Restore from pasted text</button></div>
+  <div class="card"><button class="d" onclick="delWed()">Delete this wedding</button> <span class="mu">Removes its events and guests.</span></div>`;
+}
+const upd=()=>{save();$("#sub").textContent=title(W())+" · "+fd(W().date);const o=$("#ws").selectedOptions[0];if(o)o.textContent=title(W());save()};
+function ev(id,k,v){W().events.find(e=>e.id===id)[k]=v;save()}
+function addEv(){W().events.push({id:uid(),name:"",date:"",loc:""});save();render()}
+function delEv(id){if(!confirm("Remove this event and its invitations?"))return;const w=W();w.events=w.events.filter(e=>e.id!==id);w.guests.forEach(g=>delete g.ev[id]);save();render()}
+function delWed(){if(!confirm("Delete this wedding and all its guests?"))return;S.weds=S.weds.filter(w=>w.id!==S.cur);S.cur=S.weds[0]?S.weds[0].id:null;save();render()}
+
+function vGuests(){
+  const w=W(),g=w.guests.find(x=>x.id===edit)||{name:"",n:1,phone:"",addr:"",mode:"wa",ev:{}};
+  const list=w.guests.length?w.guests.map(x=>`<div class="row"><div><b>${esc(x.name)}</b> <span class="mu">· ${x.n} member${x.n>1?"s":""} · ${x.mode==="print"?"printed card":"WhatsApp"}</span> <span class="chip ${x.sent?"c":""}">${x.sent?"Invitation sent":"Not sent"}</span><div class="mu">${esc(x.phone)}${x.phone&&x.addr?" · ":""}${esc(x.addr).replace(/\n/g,", ")}</div>
+  <div>${w.events.filter(e=>x.ev[e.id]).map(e=>`<button class="chip ${x.ev[e.id]===2?"c":""}" onclick="cyc('${x.id}','${e.id}')" title="Tap to mark confirmed or not">${esc(e.name||"Event")}${x.ev[e.id]===2?" ✔":""}</button>`).join("")||'<span class="mu">Not invited to any event</span>'}</div></div>
+  <div><button onclick="edit='${x.id}';render()">Edit</button> <button class="d" onclick="delG('${x.id}')">Delete</button></div></div>`).join(""):'<div class="empty">No guests yet. Add the first guest above.</div>';
+  return `<div class="card"><h2>${edit?"Edit guest":"Add guest"}</h2>
+  <div class="g2"><div><label>Guest / family name</label><input type="text" id="gn" value="${esc(g.name)}"></div>
+  <div><label>Number of members</label><input type="number" id="gm" min="1" value="${g.n}"></div>
+  <div><label>Mobile / WhatsApp number</label><input type="tel" id="gp" value="${esc(g.phone)}"></div>
+  <div><label>Send invitation by</label><select id="gx"><option value="wa" ${g.mode==="wa"?"selected":""}>WhatsApp</option><option value="print" ${g.mode==="print"?"selected":""}>Printed card (print address)</option></select></div></div>
+  <label>Address (for printed card)</label><textarea id="ga" rows="2">${esc(g.addr)}</textarea>
+  <label>Invited to (the selected events go into the invitation)</label><button type="button" onclick="tickAll(1)">Tick all</button> <button type="button" onclick="tickAll(0)">Clear</button><div class="chk">${w.events.map(e=>`<label><input type="checkbox" class="ec" value="${e.id}" ${g.ev[e.id]?"checked":""}> ${esc(e.name||"Event")}</label>`).join("")||'<span class="mu">Add events in Settings first.</span>'}</div>
+  <button class="p" onclick="saveG()">Save guest record</button> <button onclick="edit=null;render()">Cancel</button></div>
+  <div class="card"><h2>Guest list (${w.guests.length} · ${w.guests.reduce((a,x)=>a+x.n,0)} people)</h2><p class="mu">Tap an event tag to mark it confirmed.</p>${list}</div>`;
+}
+function saveG(){
+  const w=W(),name=$("#gn").value.trim();if(!name){alert("Enter the guest name.");return}
+  const old=w.guests.find(x=>x.id===edit),evs={};
+  document.querySelectorAll(".ec:checked").forEach(c=>evs[c.value]=(old&&old.ev[c.value])||1);
+  const g={id:old?old.id:uid(),name,n:Math.max(1,parseInt($("#gm").value)||1),phone:$("#gp").value.trim(),addr:$("#ga").value.trim(),mode:$("#gx").value,ev:evs};
+  if(old)Object.assign(old,g);else w.guests.push(g);
+  edit=null;save();render();
+}
+function delG(id){if(!confirm("Delete this guest?"))return;const w=W();w.guests=w.guests.filter(x=>x.id!==id);save();render()}
+function cyc(gid,eid){const g=W().guests.find(x=>x.id===gid);g.ev[eid]=g.ev[eid]===2?1:2;save();render()}
+
+function evOpts(all){return `<select onchange="evSel=this.value;render()">${all?'<option value="">All events</option>':""}${W().events.map(e=>`<option value="${e.id}" ${evSel===e.id?"selected":""}>${esc(e.name||"Event")} · ${fd(e.date)}</option>`).join("")}</select>`}
+function invitedTo(g){return W().events.filter(e=>g.ev[e.id]&&(!evSel||e.id===evSel))}
+function vInvite(){
+  const w=W(),gs=w.guests.filter(g=>invitedTo(g).length),pr=gs.filter(g=>g.mode==="print"),wa=gs.filter(g=>g.mode==="wa");
+  return `<div class="card"><h2>Invitations</h2><label>Show guests invited to</label>${evOpts(true)}${w.img?`<img src="${w.img}" alt="Invitation card" style="height:70px;border-radius:8px;margin-top:8px">`:'<p class="mu">Add an invitation image in Settings to send it with WhatsApp.</p>'}</div>
+  <div class="card"><h3>Printed cards (${pr.length})</h3>
+  ${pr.length?pr.map(g=>`<div class="row"><div><b>${esc(g.name)}</b> <span class="mu">· ${g.n} member${g.n>1?"s":""}</span><div class="mu">${esc(g.phone)}</div><div style="white-space:pre-line">${esc(g.addr)||'<span class="mu">No address entered</span>'}</div></div><label style="display:flex;gap:6px;align-items:center;margin:0;color:var(--tx)"><input type="checkbox" ${g.sent?"checked":""} onchange="sent('${g.id}',this.checked)"> Card sent</label></div>`).join("")+`<button class="p" onclick="printLabels()">Print addresses</button>`:'<div class="empty">No printed invitations for this selection.</div>'}</div>
+  <div class="card"><h3>WhatsApp (${wa.length})</h3>
+  ${wa.length?wa.map(g=>`<div class="row"><div><b>${esc(g.name)}</b> <span class="mu">· ${esc(g.phone)||"no number"}</span></div><div>${g.phone?`<a href="${waLink(g)}" target="_blank" rel="noopener"><button class="p">WhatsApp message</button></a> ${w.img?`<button class="p" onclick="shareImg('${g.id}')">Send with image</button>`:""}`:'<span class="mu">Add a number</span>'} <label style="display:inline-flex;gap:4px;align-items:center;margin:0;color:var(--tx)"><input type="checkbox" ${g.sent?"checked":""} onchange="sent('${g.id}',this.checked)"> Sent</label></div></div>`).join(""):'<div class="empty">No WhatsApp invitations for this selection.</div>'}</div>`;
+}
+function waLink(g){
+  const w=W();let p=g.phone.replace(/\D/g,"");if(p.startsWith("00"))p=p.slice(2);else if(p.startsWith("0"))p=w.cc+p.slice(1);
+  const lines=w.events.filter(e=>g.ev[e.id]).map(e=>`• ${e.name} – ${fd(e.date)}${e.loc?", "+e.loc:""}`).join("\n");
+  const m=`Assalam-o-Alaikum ${g.name},\nYou and your family (${g.n}) are warmly invited to the wedding of ${title(w)}.\n\n${lines}\n\nYour presence will make our joy complete.`;
+  return "https://wa.me/"+p+"?text="+encodeURIComponent(m);
+}
+function printLabels(){
+  const gs=W().guests.filter(g=>g.mode==="print"&&invitedTo(g).length);
+  $("#pa").innerHTML=gs.map(g=>`<div class="lb"><small>Wedding invitation for</small><h4>${esc(g.name)}</h4><div>Family of ${g.n}</div><div class="ad">${esc(g.addr)||"-"}</div>${g.phone?`<div>☎ ${esc(g.phone)}</div>`:""}<small>${invitedTo(g).map(e=>esc(e.name)).join(" · ")}</small></div>`).join("");
+  window.print();
+}
+
+function vConf(){
+  const w=W();if(evSel&&!w.events.some(e=>e.id===evSel))evSel="";
+  const sm=a=>a.reduce((s,g)=>s+g.n,0),td='style="padding:6px 4px;border-top:1px solid var(--bd);text-align:center"';
+  const rows=w.events.map(e=>{const iv=w.guests.filter(g=>g.ev[e.id]),cf=iv.filter(g=>g.ev[e.id]===2);return `<tr><td ${td.replace("center","left")}>${esc(e.name||"Event")}</td><td ${td}>${iv.length} / ${sm(iv)}</td><td ${td}><b>${cf.length} / ${sm(cf)}</b></td><td ${td}>${iv.length-cf.length} / ${sm(iv)-sm(cf)}</td></tr>`}).join("");
+  const ia=w.guests.filter(g=>w.events.some(e=>g.ev[e.id])),ca=w.guests.filter(g=>w.events.some(e=>g.ev[e.id]===2));
+  const all=evSel?"":`<div class="card"><h3>Summary of all events</h3>${chart(w)}<p class="mu">Table shows guests / people.</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr class="mu"><th ${td.replace("center","left")}>Event</th><th ${td}>Invited</th><th ${td}>Confirmed</th><th ${td}>Awaiting</th></tr>${rows}<tr><td ${td.replace("center","left")}><b>All events (each guest counted once)</b></td><td ${td}>${ia.length} / ${sm(ia)}</td><td ${td}><b>${ca.length} / ${sm(ca)}</b></td><td ${td}>${ia.length-ca.length} / ${sm(ia)-sm(ca)}</td></tr></table></div></div>
+  <div class="card"><h3>Combined confirmed list (${ca.length} guests, ${sm(ca)} people)</h3>${ca.length?ca.map((g,i)=>`<div class="row"><span>${i+1}. <b>${esc(g.name)}</b><div class="mu">${w.events.filter(e=>g.ev[e.id]===2).map(e=>esc(e.name)).join(", ")}</div></span><span>${g.n} member${g.n>1?"s":""}</span></div>`).join("")+`<button onclick="printAll()">Print combined list</button>`:'<div class="empty">No confirmations yet. Mark them in the Guests tab.</div>'}</div>`;
+  return `<div class="card"><h2>Confirmed guests</h2><label>View</label>${evOpts(true)}</div>`+all+
+  w.events.filter(e=>!evSel||e.id===evSel).map(e=>{
+    const inv=w.guests.filter(g=>g.ev[e.id]),cf=inv.filter(g=>g.ev[e.id]===2),sum=a=>a.reduce((s,g)=>s+g.n,0);
+    return `<div class="card"><h3>${esc(e.name||"Event")}</h3><div class="mu">${fd(e.date)}${e.loc?" · "+esc(e.loc):""}</div>
+    <div class="stats"><div class="stat"><b>${cf.length}</b>confirmed guests</div><div class="stat"><b>${sum(cf)}</b>confirmed people</div><div class="stat"><b>${inv.length-cf.length}</b>awaiting reply</div><div class="stat"><b>${sum(inv)}</b>people invited</div></div>
+    ${cf.length?cf.map((g,i)=>`<div class="row"><span>${i+1}. <b>${esc(g.name)}</b></span><span>${g.n} member${g.n>1?"s":""}</span></div>`).join(""):'<div class="empty">No confirmations yet. Mark them in the Guests tab.</div>'}
+    ${cf.length?`<button onclick="printConf('${e.id}')">Print list</button>`:""}</div>`}).join("");
+}
+function printConf(id){
+  const w=W(),e=w.events.find(x=>x.id===id),cf=w.guests.filter(g=>g.ev[id]===2);
+  $("#pa").innerHTML=`<div style="grid-column:1/3;border:0"><h2>${esc(title(w))} – ${esc(e.name)}</h2>${fd(e.date)}<br>Guests: ${cf.length}, people: ${cf.reduce((s,g)=>s+g.n,0)}<br><br>${cf.map((g,i)=>`${i+1}. ${esc(g.name)} (${g.n})`).join("<br>")}</div>`;
+  window.print();
+}
+function printAll(){
+  const w=W(),ca=w.guests.filter(g=>w.events.some(e=>g.ev[e.id]===2));
+  $("#pa").innerHTML=`<div style="grid-column:1/3;border:0"><h2>${esc(title(w))} – confirmed guests</h2>${ca.length} guests, ${ca.reduce((s,g)=>s+g.n,0)} people<br><br>${ca.map((g,i)=>`${i+1}. ${esc(g.name)} (${g.n}) – ${w.events.filter(e=>g.ev[e.id]===2).map(e=>esc(e.name)).join(", ")}`).join("<br>")}</div>`;
+  window.print();
+}
+function loadImg(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);W().img=c.toDataURL("image/jpeg",.85);save();render()};im.src=r.result};r.readAsDataURL(f)}
+function rmImg(){W().img="";save();render()}
+function sent(id,v){W().guests.find(x=>x.id===id).sent=v;save()}
+async function shareImg(id){
+  const w=W(),g=w.guests.find(x=>x.id===id),l=waLink(g),t=decodeURIComponent(l.split("?text=")[1]);
+  try{const a=w.img.split(","),bin=atob(a[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    const f=new File([u],"invitation.jpg",{type:"image/jpeg"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t});g.sent=true;save();render();return}
+  }catch(e){if(e&&e.name==="AbortError")return}
+  alert("This browser cannot attach the image automatically. WhatsApp will open with the message; attach the invitation image from your gallery.");window.open(l,"_blank");
+}
+function chart(w){
+  const sm=a=>a.reduce((s,g)=>s+g.n,0),d=w.events.map(e=>{const iv=w.guests.filter(g=>g.ev[e.id]);return{n:e.name||"Event",t:sm(iv),c:sm(iv.filter(g=>g.ev[e.id]===2))}}),mx=Math.max(1,...d.map(x=>x.t));
+  const T=sm(w.guests.filter(g=>w.events.some(e=>g.ev[e.id]))),C=sm(w.guests.filter(g=>w.events.some(e=>g.ev[e.id]===2))),p=T?Math.round(C/T*100):0;
+  return `<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:8px 0"><div style="width:110px;height:110px;border-radius:50%;background:conic-gradient(#1b7a43 ${p}%,#e8a317 0);display:grid;place-items:center;-webkit-print-color-adjust:exact;print-color-adjust:exact"><div style="width:68px;height:68px;border-radius:50%;background:#fff;color:#222;display:grid;place-items:center;font:700 1.1rem Fraunces,serif">${p}%</div></div>
+  <div style="flex:1;min-width:200px">${d.map(x=>`<div style="font-size:.85rem">${esc(x.n)}: <b>${x.c}</b> of ${x.t} people</div><div class="br" style="width:${x.t/mx*100}%"><i style="width:${x.t?x.c/x.t*100:0}%;background:#1b7a43"></i><i style="flex:1;background:#e8a317"></i></div>`).join("")}<div style="font-size:.8rem"><span style="color:#1b7a43">■</span> Confirmed &nbsp;<span style="color:#e8a317">■</span> Awaiting</div></div></div>`;
+}
+function gl(w,a,evs){return `<table style="width:100%;border-collapse:collapse;font-size:11pt"><tr style="background:#fbe9ee"><th align="left">#</th><th align="left">Guest</th><th>People</th><th align="left">Contact and address</th><th>Invitation</th></tr>${a.map((g,i)=>`<tr style="border-top:1px solid #e8c9a0"><td>${i+1}</td><td><b>${esc(g.name)}</b>${evs?`<br><small>${w.events.filter(e=>g.ev[e.id]===2).map(e=>esc(e.name)).join(", ")}</small>`:""}</td><td align="center">${g.n}</td><td>${esc(g.phone)}<br>${esc(g.addr).replace(/\n/g,", ")}</td><td align="center">${g.mode==="print"?"Printed":"WhatsApp"} ${g.sent?"✔ sent":"✘ not sent"}</td></tr>`).join("")}</table>`}
+function printConf(id){const w=W(),e=w.events.find(x=>x.id===id),cf=w.guests.filter(g=>g.ev[id]===2),iv=w.guests.filter(g=>g.ev[id]);
+  $("#pa").innerHTML=`<div class="rp"><div class="fl">❀ ✿ ❀ ✿ ❀</div><h2>${esc(title(w))}</h2><h3>${esc(e.name)} - ${fd(e.date)}${e.loc?", "+esc(e.loc):""}</h3><p style="text-align:center"><b>${cf.length}</b> guests / <b>${cf.reduce((s,g)=>s+g.n,0)}</b> people confirmed, ${iv.length-cf.length} awaiting</p>${gl(w,cf,false)}</div>`;window.print()}
+function printAll(){const w=W(),ca=w.guests.filter(g=>w.events.some(e=>g.ev[e.id]===2));
+  $("#pa").innerHTML=`<div class="rp"><div class="fl">❀ ✿ ❀ ✿ ❀</div><h2>${esc(title(w))}</h2><h3>Confirmed guests - ${fd(w.date)}</h3><p style="text-align:center"><b>${ca.length}</b> guests / <b>${ca.reduce((s,g)=>s+g.n,0)}</b> people</p>${chart(w)}<br>${gl(w,ca,true)}</div>`;window.print()}
+function dt(i,cb){const v=i.value.trim();if(!v){cb("");return}const M=MO.map(x=>x.toLowerCase()),m=v.match(/^(\d{1,2})[-\/ .](\w{3,9}|\d{1,2})[-\/ .](\d{4})$/);let ok=null;if(m){const mo=/^\d+$/.test(m[2])?+m[2]-1:M.indexOf(m[2].slice(0,3).toLowerCase()),d=+m[1],y=+m[3],t=new Date(y,mo,d);if(mo>=0&&t.getMonth()===mo&&t.getDate()===d)ok=y+"-"+String(mo+1).padStart(2,"0")+"-"+String(d).padStart(2,"0")}if(!ok){alert("Enter the date as dd-mmm-yyyy, for example 15-Dec-2026.");return}cb(ok);i.value=fd(ok)}
+let sf="";
+const lGuests=w=>w.guests.filter(g=>invitedTo(g).length&&(!sf||(sf==="s")===!!g.sent));
+function sTable(w){
+  const sm=a=>a.reduce((s,g)=>s+g.n,0),c=a=>a.length+" / "+sm(a),T='padding:6px 4px;border-top:1px solid #c9b88f;text-align:center',L=T.replace("center","left");
+  const r=(n,a,b)=>`<tr${b?' style="font-weight:700;background:rgba(232,163,23,.18)"':""}><td style="${L}">${esc(n)}</td><td style="${T}">${c(a)}</td><td style="${T}">${c(a.filter(g=>g.mode==="wa"))}</td><td style="${T}">${c(a.filter(g=>g.mode==="print"))}</td><td style="${T}">${c(a.filter(g=>g.sent))}</td><td style="${T}">${c(a.filter(g=>!g.sent))}</td></tr>`;
+  return `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:480px"><tr><th style="${L}">Event</th><th style="${T}">Invited</th><th style="${T}">WhatsApp</th><th style="${T}">Address (print)</th><th style="${T}">Sent</th><th style="${T}">Not sent</th></tr>${w.events.map(e=>r(e.name||"Event",w.guests.filter(g=>g.ev[e.id]))).join("")}${r("All events (each guest once)",w.guests.filter(g=>w.events.some(e=>g.ev[e.id])),1)}</table></div>`;
+}
+function lTable(w,a){
+  const T='padding:6px 4px;border-top:1px solid #c9b88f;vertical-align:top';
+  return `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:560px"><tr><th style="${T};text-align:left">#</th><th style="${T};text-align:left">Guest</th><th style="${T}">People</th><th style="${T};text-align:left">Events</th><th style="${T};text-align:left">Contact</th><th style="${T}">Invitation type</th><th style="${T}">Sent</th></tr>${a.map((g,i)=>`<tr><td style="${T}">${i+1}</td><td style="${T}"><b>${esc(g.name)}</b></td><td style="${T};text-align:center">${g.n}</td><td style="${T}">${invitedTo(g).map(e=>esc(e.name)).join(", ")}</td><td style="${T}">${esc(g.phone)}${g.mode==="print"&&g.addr?"<br>"+esc(g.addr).replace(/\n/g,", "):""}</td><td style="${T};text-align:center">${g.mode==="print"?"Address (print)":"WhatsApp"}</td><td style="${T};text-align:center">${g.sent?"✔ Sent":"✘ Not sent"}</td></tr>`).join("")}</table></div>`;
+}
+function vList(){
+  const w=W(),a=lGuests(w);
+  return `<div class="card"><h2>Invite list</h2><div class="g2"><div><label>Event</label>${evOpts(true)}</div><div><label>Invitation status</label><select onchange="sf=this.value;render()"><option value="">All</option><option value="s" ${sf==="s"?"selected":""}>Sent</option><option value="n" ${sf==="n"?"selected":""}>Not sent</option></select></div></div></div>
+  <div class="card"><h3>Summary (guests / people)</h3>${sTable(w)}</div>
+  <div class="card"><h3>${a.length} guests, ${a.reduce((s,g)=>s+g.n,0)} people</h3>${a.length?lTable(w,a)+'<br><button class="p" onclick="printList()">Print list</button>':'<div class="empty">No guests match this selection.</div>'}</div>`;
+}
+function printList(){
+  const w=W(),ev0=w.events.find(e=>e.id===evSel);
+  $("#pa").innerHTML=`<div class="rp"><div class="fl">❀ ✿ ❀ ✿ ❀</div><h2>${esc(title(w))}</h2><h3>Invite list - ${ev0?esc(ev0.name):"All events"}${sf?", "+(sf==="s"?"sent":"not sent"):""}</h3>${sTable(w)}<br>${lTable(w,lGuests(w))}</div>`;window.print();
+}
+function tickAll(v){document.querySelectorAll(".ec").forEach(c=>c.checked=!!v)}
+function bkTime(){try{const b=JSON.parse(localStorage.getItem("wgm_bak")||"null");return b?fd(b.t.slice(0,10))+" "+new Date(b.t).toTimeString().slice(0,5):"none yet"}catch(e){return "none yet"}}
+function restoreBk(){try{const b=JSON.parse(localStorage.getItem("wgm_bak")||"null");if(!b){alert("No backup found.");return}if(!confirm("Replace current records with the last backup?"))return;S=b.d;save();render()}catch(e){alert("No backup found.")}}
+function copyBk(){const t=JSON.stringify(S);try{navigator.clipboard.writeText(t).then(()=>alert("Backup copied. Paste it into a note or message to keep it safe."),()=>prompt("Copy this backup text:",t))}catch(e){prompt("Copy this backup text:",t)}}
+function pasteBk(){const t=prompt("Paste backup text:");if(!t)return;try{const d=JSON.parse(t);if(!d.weds)throw 0;if(!confirm("Replace current records with this backup?"))return;S=d;save();render()}catch(e){alert("That text is not a valid backup.")}}
+$("#sv").onclick=()=>{save();backup();$("#st").textContent="Saved and backed up "+stamp()};
+$("#ex").onclick=()=>{save();backup();$("#nav").innerHTML="";$("#v").innerHTML='<div class="card" style="text-align:center"><h2>Saved and backed up</h2><p>All records are saved on this device. You can now close this page or switch to another app.</p><button class="p" onclick="render()">Open again</button></div>';try{window.close()}catch(e){}};
+addEventListener("pagehide",()=>{save();backup()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){save();backup()}});
+function phBox(w,k,l){return `<div><label>${l} photo</label>${w[k]?`<img src="${w[k]}" alt="${l}" style="width:90px;height:90px;border-radius:50%;object-fit:cover;display:block;margin:6px 0">`:""}<input type="file" accept="image/*" onchange="loadPh(this,'${k}')">${w[k]?` <button class="d" onclick="rmPh('${k}')">Remove</button>`:""}</div>`}
+function loadPh(i,k){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,500/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);W()[k]=c.toDataURL("image/jpeg",.85);save();render()};im.src=r.result};r.readAsDataURL(f)}
+function rmPh(k){W()[k]="";save();render()}
+function copyWed(){
+  const s=S.weds.find(x=>x.id===$("#cf").value);if(!s)return;
+  const ce=$("#ce").checked,cg=$("#cg").checked,m={},n={id:uid(),bride:"",groom:"",date:"",cc:s.cc,img:$("#ci").checked?(s.img||""):"",events:[],guests:[]};
+  if(ce)s.events.forEach(e=>{const id=uid();m[e.id]=id;n.events.push({id,name:e.name,date:"",loc:e.loc})});
+  if(cg)s.guests.forEach(g=>{const ev={};for(const k in g.ev)if(m[k])ev[m[k]]=1;n.guests.push({id:uid(),name:g.name,n:g.n,phone:g.phone,addr:g.addr,mode:g.mode,ev,sent:false})});
+  S.weds.push(n);S.cur=n.id;tab="settings";save();render();alert("New wedding created. Enter the bride and groom names and dates, then edit the guests as needed.");
+}
+function vDash(){
+  const w=W(),sm=a=>a.reduce((s,g)=>s+g.n,0),ia=w.guests.filter(g=>w.events.some(e=>g.ev[e.id])),ca=w.guests.filter(g=>w.events.some(e=>g.ev[e.id]===2)),sn=ia.filter(g=>g.sent);
+  let cd="";if(w.date){const n=Math.round((new Date(w.date+"T00:00")-new Date(new Date().toDateString()))/864e5);cd=n>0?n+" days to go":n===0?"The big day is today":Math.abs(n)+" days since the wedding"}
+  const ph=(src,nm)=>`<div class="ph">${src?`<img src="${src}" alt="${esc(nm)}">`:esc((nm||"?").charAt(0).toUpperCase())}</div>`,tile=(n,l)=>`<div class="tile"><b>${n}</b>${l}</div>`;
+  return `<div class="hero"><div class="couple">${ph(w.bimg,w.bride)}<span class="amp">&amp;</span>${ph(w.gimg,w.groom)}</div><h2>${esc(title(w))}</h2><div>${fd(w.date)}</div><div style="opacity:.9">${cd}</div></div>
+  <div class="tiles">${tile(w.guests.length,"Guests entered")}${tile(sm(ia),"People invited")}${tile(sm(ca),"People confirmed")}${tile(sm(ia)-sm(ca),"People awaiting")}${tile(sn.length+" / "+ia.length,"Invitations sent")}</div>
+  <div class="card"><h3>Confirmation overview</h3>${chart(w)}</div>
+  <h3 style="margin:6px 0 8px">Events</h3>${w.events.map(e=>{const iv=w.guests.filter(g=>g.ev[e.id]),cf=iv.filter(g=>g.ev[e.id]===2);return `<div class="card evc"><b style="font:700 1.1rem Fraunces,serif">${esc(e.name||"Event")}</b><div class="mu">${fd(e.date)}${e.loc?" · "+esc(e.loc):""}</div><div>${iv.length} guests / ${sm(iv)} people invited, <b style="color:var(--ok)">${sm(cf)} confirmed</b></div></div>`}).join("")||'<div class="empty">No events yet. Add them in Settings.</div>'}
+  <div class="card"><button class="p" onclick="tab='guests';render()">Add guests</button> <button onclick="tab='invite';render()">Send invitations</button> <button onclick="tab='confirmed';render()">See confirmations</button></div>`;
+}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+(function(){try{const c=document.createElement("canvas");c.width=c.height=180;const x=c.getContext("2d");x.fillStyle="#9b1b30";x.fillRect(0,0,180,180);
+x.lineWidth=9;x.strokeStyle="#e8a317";x.beginPath();x.arc(90,100,62,Math.PI,0);x.lineTo(152,160);x.moveTo(28,100);x.lineTo(28,160);x.stroke();
+x.lineWidth=8;x.strokeStyle="#fff";x.beginPath();x.arc(72,106,25,0,7);x.stroke();x.strokeStyle="#e8a317";x.beginPath();x.arc(108,106,25,0,7);x.stroke();
+x.fillStyle="#e8a317";x.beginPath();x.moveTo(90,34);x.quadraticCurveTo(112,56,90,72);x.quadraticCurveTo(68,56,90,34);x.fill();
+const l=document.createElement("link");l.rel="apple-touch-icon";l.href=c.toDataURL("image/png");document.head.appendChild(l)}catch(e){}})();
+function fileBk(){
+  const n="Wedding_Guests_Backup_"+fd(new Date().toISOString().slice(0,10))+".json",f=new File([JSON.stringify(S)],n,{type:"application/json"});
+  backup();
+  if(/iPad|iPhone/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)){
+    if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:n}).catch(()=>{});return}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function fileRestore(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.weds)throw 0;if(!confirm("Replace current records with this backup file?"))return;S=d;save();render()}catch(e){alert("That file is not a valid backup.")}};r.readAsText(f);i.value=""}
+addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="s"){e.preventDefault();$("#sv").click()}});
+render();
+</script></body></html>
