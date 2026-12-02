@@ -178,19 +178,31 @@ export function render() {
 }
 
 let raf = 0;
-/** Redraw soon. Redraws caused by a background sync wait while the person is typing. */
+let foreground = false;
+
+/**
+ * Redraw on the next frame. Redraws caused by a background sync wait while
+ * the person is typing or a dialog is open. The check runs just before
+ * drawing, once focus has settled on the next box.
+ */
 function requestRender(background = false) {
-  if (background && (isTyping() || modalIsOpen())) {
-    if (!deferred) {
-      deferred = true;
-      const again = () => { deferred = false; requestRender(true); };
-      if (modalIsOpen()) setTimeout(again, 800);
-      else document.addEventListener('focusout', () => setTimeout(again, 50), { once: true });
-    }
-    return;
-  }
-  cancelAnimationFrame(raf);
-  raf = requestAnimationFrame(render);
+  if (!background) foreground = true;
+  if (raf) return;
+  raf = requestAnimationFrame(() => {
+    raf = 0;
+    const force = foreground;
+    foreground = false;
+    if (!force && (isTyping() || modalIsOpen())) { deferRender(); return; }
+    render();
+  });
+}
+
+function deferRender() {
+  if (deferred) return;
+  deferred = true;
+  const again = () => { deferred = false; requestRender(true); };
+  if (modalIsOpen()) setTimeout(again, 800);
+  else document.addEventListener('focusout', () => setTimeout(again, 50), { once: true });
 }
 
 window.addEventListener('wgm:render', () => requestRender(false));

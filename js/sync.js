@@ -45,6 +45,7 @@ export async function init() {
     db.kvGet('snapshot'), db.kvGet('log'), db.outboxAll(), db.kvGet('conflicts'), db.kvGet('notices'), db.kvGet('meta')
   ]);
   queue = (q || []).sort((a, b) => a.seq - b.seq);
+  await replayJournal();
   conflicts = cf || [];
   notices = nt || [];
   hasSnapshot = !!snap;
@@ -83,10 +84,58 @@ export async function enqueue(ops, { render = true } = {}) {
     store.applyLocal(op);
   }
   emit(render ? 'data' : 'status');
+  const saving = [...merged, ...fresh];
+  journal(saving);
   for (const m of merged) await db.outboxPut(m);
   if (fresh.length) await db.outboxAdd(fresh);
+  unjournal(saving);
   emit('status');
   schedule(1500);
+}
+
+/*
+ * Write-ahead journal: each change is also written synchronously to
+ * localStorage until IndexedDB confirms it, so a change made just before the
+ * app is closed is not lost. Replayed by init() if needed.
+ */
+const JOURNAL = 'wgm-journal';
+
+function readJournal() {
+  try { return JSON.parse(localStorage.getItem(JOURNAL) || '{}'); } catch (e) { return {}; }
+}
+
+function journal(ops) {
+  try {
+    const j = readJournal();
+    for (const op of ops) if (!op.uploads) { const c = { ...op }; delete c.seq; j[op.id] = c; }
+    localStorage.setItem(JOURNAL, JSON.stringify(j));
+  } catch (e) { /* storage full or private mode: IndexedDB still saves it */ }
+}
+
+function unjournal(ops) {
+  try {
+    const j = readJournal();
+    for (const op of ops) delete j[op.id];
+    if (Object.keys(j).length) localStorage.setItem(JOURNAL, JSON.stringify(j));
+    else localStorage.removeItem(JOURNAL);
+  } catch (e) { /* ignore */ }
+}
+
+async function replayJournal() {
+  const j = readJournal();
+  const ids = Object.keys(j);
+  if (!ids.length) return;
+  const byId = new Map(queue.map((o) => [o.id, o]));
+  const missing = [];
+  for (const id of ids) {
+    const op = j[id];
+    const have = byId.get(id);
+    if (have) { Object.assign(have, op, { seq: have.seq }); await db.outboxPut(have); }
+    else missing.push(op);
+  }
+  missing.sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  if (missing.length) { await db.outboxAdd(missing); queue.push(...missing); }
+  localStorage.removeItem(JOURNAL);
 }
 
 function canMerge(last, op) {
@@ -269,6 +318,7 @@ export function status() {
 }
 
 export async function forget() {
+  try { localStorage.removeItem(JOURNAL); } catch (e) { /* ignore */ }
   queue = [];
   conflicts = [];
   notices = [];

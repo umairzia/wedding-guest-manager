@@ -72,7 +72,13 @@ export function startServers({ appPort = 8080, apiPort = 8081, quiet = true } = 
       control.calls++;
       setTimeout(() => {
         if (req.method === 'GET') return send(200, gas.context.doGet().getContent());
+        if (process.env.WGM_SERVER_LOG) {
+          let info = '';
+          try { const j = JSON.parse(body); info = j.action + ' ' + j.device + ' ops=' + (j.ops || []).map((o) => o.op + ':' + (o.table || '') + ':' + (o.key || '')).join(','); } catch (e) { info = 'bad json'; }
+          fs.appendFileSync(process.env.WGM_SERVER_LOG, new Date().toISOString() + ' START ' + body.length + ' ' + info + '\n');
+        }
         const out = gas.context.doPost({ postData: { contents: body, type: 'text/plain' } });
+        if (process.env.WGM_SERVER_LOG) fs.appendFileSync(process.env.WGM_SERVER_LOG, new Date().toISOString() + ' END ' + out.getContent().length + ' ' + out.getContent().slice(0, 300) + '\n');
         send(200, out.getContent());
       }, control.latency);
     });

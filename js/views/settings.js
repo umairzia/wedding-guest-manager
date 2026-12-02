@@ -26,9 +26,9 @@ export function settings(c) {
   <div><label for="sd">Date of marriage</label><input type="text" id="sd" placeholder="dd-mmm-yyyy" value="${fdInput(w.date)}" data-chg="wdate"></div>
   <div><label for="sc">Country code for WhatsApp (e.g. 92)</label><input type="text" id="sc" inputmode="numeric" value="${esc(w.cc)}" data-inp="wf" data-f="cc"></div></div></div>
   <div class="card"><h2>Events</h2><p class="mu">Add each function with its date and location. Guests are invited to these events.</p>
-  ${c.events.map((e) => `<div class="g3"><input type="text" placeholder="Event name" aria-label="Event name" value="${esc(e.name)}" data-inp="evf" data-id="${e.id}" data-f="name">
-  <input type="text" placeholder="dd-mmm-yyyy" aria-label="Event date" value="${fdInput(e.date)}" data-chg="evdate" data-id="${e.id}">
-  <input type="text" placeholder="Location / venue" aria-label="Venue" value="${esc(e.venue)}" data-inp="evf" data-id="${e.id}" data-f="venue">
+  ${c.events.map((e) => `<div class="g3"><input type="text" id="evn-${e.id}" placeholder="Event name" aria-label="Event name" value="${esc(e.name)}" data-inp="evf" data-id="${e.id}" data-f="name">
+  <input type="text" id="evd-${e.id}" placeholder="dd-mmm-yyyy" aria-label="Event date" value="${fdInput(e.date)}" data-chg="evdate" data-id="${e.id}">
+  <input type="text" id="evv-${e.id}" placeholder="Location / venue" aria-label="Venue" value="${esc(e.venue)}" data-inp="evf" data-id="${e.id}" data-f="venue">
   <button class="d" data-act="delEv" data-id="${e.id}" aria-label="Remove event">Remove</button></div>`).join('')}
   <button class="p" data-act="addEv">Add event</button></div>
   <div class="card"><h2>Bride and groom photos</h2><p class="mu">Shown on the dashboard of this wedding.</p><div class="g2">${phBox(w, 'bimg', 'Bride')}${phBox(w, 'gimg', 'Groom')}</div></div>
@@ -100,7 +100,8 @@ on('disconnect', async () => {
 on('wf', (el) => {
   if (el.dataset.f === 'cc') el.value = el.value.replace(/\D/g, '');
   A.typed('weddings', ui.cur, el.dataset.f, el.dataset.f === 'cc' ? el.value : el.value.trim());
-  const w = { ...store.wedding(ui.cur), [el.dataset.f]: el.value };
+  // The header follows the boxes as you type (the saved values catch up a moment later).
+  const w = { ...store.wedding(ui.cur), bride: $('#sb').value, groom: $('#sg').value };
   const sub = $('#sub');
   if (sub) sub.textContent = title(w) + ' · ' + fd(w.date);
   const opt = $('#ws') && $('#ws').selectedOptions[0];

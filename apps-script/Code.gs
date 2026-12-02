@@ -160,6 +160,15 @@ function doPost(e) {
   return json_(out);
 }
 
+// The sheet this script belongs to (falls back to the ID saved by setup).
+function book_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (ss) return ss;
+  var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+  if (id) return SpreadsheetApp.openById(id);
+  throw apiError_('setup_needed', 'Run setup first: in the sheet, choose Wedding app > Set up or repair the sheet.');
+}
+
 function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
@@ -206,7 +215,7 @@ function sameText_(a, b) {
 /* ------------------------------------------------------------------ */
 
 function apiPing_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = book_();
   var missing = [];
   Object.keys(TABLES).forEach(function (k) {
     if (!ss.getSheetByName(TABLES[k].sheet)) missing.push(TABLES[k].sheet);
@@ -318,7 +327,7 @@ function apiImport_(req, device) {
 /* ------------------------------------------------------------------ */
 
 function Db_(device) {
-  this.ss = SpreadsheetApp.getActiveSpreadsheet();
+  this.ss = book_();
   this.tz = this.ss.getSpreadsheetTimeZone();
   this.device = device;
   this.now = new Date().toISOString();
@@ -953,6 +962,7 @@ function onOpen() {
  */
 function setup() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
+  PropertiesService.getScriptProperties().setProperty('SHEET_ID', ss.getId());
   var notes = [];
   Object.keys(TABLES).forEach(function (name) {
     var def = TABLES[name];

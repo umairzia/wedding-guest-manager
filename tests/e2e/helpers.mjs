@@ -31,11 +31,14 @@ export async function device(env, name, profile = LAPTOP, { connect = true } = {
     window.print = () => { window.__printed.push(document.getElementById('pa').innerHTML); };
   });
   const page = await ctx.newPage();
+  page.setDefaultTimeout(10000);
   page.errors = [];
   page.dialogs = [];
-  page.on('pageerror', (e) => page.errors.push(e.message));
-  page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.g|Failed to load resource/.test(m.text())) page.errors.push(m.text()); });
-  page.on('dialog', async (d) => { page.dialogs.push(d.message()); await d.accept(); });
+  page.messages = 0;
+  const note = (list, m) => { page.messages++; if (list.length < 200) list.push(m); };
+  page.on('pageerror', (e) => note(page.errors, e.message));
+  page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.g|Failed to load resource/.test(m.text())) note(page.errors, m.text()); });
+  page.on('dialog', async (d) => { note(page.dialogs, d.message()); await d.accept(); });
   await page.goto(env.srv.appUrl);
   if (connect) {
     await page.fill('#cu', env.srv.apiUrl);
@@ -89,3 +92,15 @@ export function appEval(page, fn, arg) {
 }
 
 export const text = async (page, sel) => (await page.textContent(sel)).replace(/\s+/g, ' ').trim();
+
+/** Waits until the element's text matches, then returns it (fails with the last text seen). */
+export async function waitText(page, sel, re, timeout = 5000) {
+  const t0 = Date.now();
+  let last = '';
+  while (Date.now() - t0 < timeout) {
+    last = (await page.textContent(sel).catch(() => '') || '').replace(/\s+/g, ' ').trim();
+    if (re.test(last)) return last;
+    await page.waitForTimeout(50);
+  }
+  throw new Error(`Timed out waiting for ${re} in ${sel}. Last text: ${last.slice(0, 600)}`);
+}
