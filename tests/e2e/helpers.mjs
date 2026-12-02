@@ -76,8 +76,14 @@ export async function control(env, body) {
 
 export const tab = (page, id) => page.click(`#nav [data-tab=${id}]`);
 
+// Whole-page screenshot by stretching the window (Playwright's fullPage option
+// turns off touch emulation in Chromium, which would show desktop sizes).
 export async function shot(page, name) {
-  await page.screenshot({ path: OUT + 'screenshots/' + name + '.png', fullPage: true });
+  const vp = page.viewportSize();
+  const h = await page.evaluate(() => document.documentElement.scrollHeight);
+  await page.setViewportSize({ width: vp.width, height: Math.max(h, vp.height) });
+  await page.screenshot({ path: OUT + 'screenshots/' + name + '.png' });
+  await page.setViewportSize(vp);
 }
 
 /** The app's own modules, for reading what the screen is based on. */

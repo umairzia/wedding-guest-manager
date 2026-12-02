@@ -259,7 +259,7 @@ These checks need real Google and a real iPad, which the automated tests can't r
 5. Tap **WhatsApp message** for the same guest. The "Already sent on … Send again?" warning appears.
 6. iPad: turn on Airplane Mode, edit the test guest, and close and reopen the app. It opens, shows the change and says **Offline · 1 change waiting**. Turn Airplane Mode off; it says **Synced** and the sheet has the change.
 7. Change the test guest's phone number directly in the **Guests** tab, then press **Sync now** in the app. The new number shows.
-8. Print the address labels from the laptop (**Invitations › Print addresses**) and check the preview.
+8. Print the address labels from the laptop (**Invitations › Print addresses**) and check the preview. Try it from the iPad Home Screen app too: if the iPad shows no print dialog there, print from the laptop or from Safari.
 9. Delete the test guest. It moves to the **Deleted** tab; its Sent_Log rows stay.
 
 ---

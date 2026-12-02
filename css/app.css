@@ -176,11 +176,13 @@ pre.msg { white-space: pre-wrap; font: inherit; background: var(--bg); padding: 
 
 @media (max-width: 600px) { .g2 { grid-template-columns: 1fr; } .g3 { grid-template-columns: 1fr 1fr; } }
 
-/* Touch screens: 44px targets */
-@media (pointer: coarse) {
+/* Touch screens (including an iPad with a trackpad keyboard): 44px targets */
+@media (any-pointer: coarse) {
+  .pill { min-height: 44px !important; }
   button, select, input[type=text], input[type=number], input[type=tel], input[type=password], input[type=search] { min-height: 44px; }
   button { padding: 10px 16px; }
   .chip { padding: 8px 14px; font-size: .9rem; }
+  button.chip { min-height: 44px; }
   input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--ac); }
   .chk { gap: 18px; }
   .chk label, label.tick { min-height: 44px; }

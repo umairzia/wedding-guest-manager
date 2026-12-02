@@ -36,20 +36,21 @@ test('iPad: buttons and boxes are at least 44px tall; inputs are 16px (no zoom)'
   for (const id of ['guests', 'invite', 'settings', 'sent']) {
     await tab(p, id);
     const small = await p.evaluate(() => [...document.querySelectorAll('#v button, #v select, #v input[type=text], #v input[type=tel], #v input[type=number], #v input[type=search], #nav button, header button, header select')]
-      .filter((e) => e.offsetParent && !e.closest('.pill') && e.id !== 'st')
-      .map((e) => [e.textContent.trim().slice(0, 20) || e.id || e.dataset.act, e.getBoundingClientRect().height])
+      .filter((e) => e.offsetParent)
+      .map((e) => [e.tagName + '#' + (e.id || e.dataset.act || '') + ' ' + (e.tagName === 'SELECT' ? '' : e.textContent.trim().slice(0, 20)), Math.round(e.getBoundingClientRect().height)])
       .filter(([, h]) => h < 44));
-    assert.deepEqual(small, [], id);
+    assert.equal(JSON.stringify(small), '[]', id);
     const fonts = await p.evaluate(() => [...document.querySelectorAll('#v input, #v select, #v textarea')].filter((e) => e.offsetParent && e.type !== 'checkbox' && e.type !== 'file').map((e) => parseFloat(getComputedStyle(e).fontSize)).filter((f) => f < 16));
     assert.deepEqual(fonts, [], id + ' inputs under 16px');
   }
+  await tab(p, 'guests');
   const cb = await p.evaluate(() => document.querySelector('#v input[type=checkbox]').getBoundingClientRect().height);
   assert.ok(cb >= 24);
 });
 
 test('iPad: safe-area padding and the Home Screen settings are in place', async () => {
   const p = ipad.page;
-  const css = await p.evaluate(() => [...document.styleSheets].flatMap((s) => [...s.cssRules].map((r) => r.cssText)).join('\n'));
+  const css = await p.evaluate(() => [...document.styleSheets].filter((s) => s.href && s.href.startsWith(location.origin)).flatMap((s) => [...s.cssRules].map((r) => r.cssText)).join('\n'));
   assert.match(css, /safe-area-inset-top/);
   assert.match(css, /safe-area-inset-bottom/);
   assert.match(css, /safe-area-inset-left/);

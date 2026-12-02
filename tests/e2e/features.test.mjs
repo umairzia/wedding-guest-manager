@@ -309,6 +309,13 @@ test('Sent records: filters, counts, message, print and CSV', async () => {
   await p.selectOption('#srC', 'Printed card');
   await waitText(p, '#srres', /^3\s*records/);
   await p.selectOption('#srC', '');
+  const walima = await appEval(p, (store, state) => store.eventsOf(state.ui.cur)[2].id);
+  await p.selectOption('#srE', walima);
+  await waitText(p, '#srres', /^2\s*records/);
+  await p.selectOption('#srE', '');
+  await p.selectOption('#srW', '');
+  await waitText(p, '#srres', /^5\s*records/);
+  assert.ok(await p.isDisabled('#srE'), 'event filter needs one wedding');
   await p.fill('#srQ', '+92 300 0000001');
   await waitText(p, '#srres', /^1\s*records/);
   await p.fill('#srQ', '');
