@@ -18,7 +18,9 @@ function matchText(name, phone, q) {
   return String(name || '').toLowerCase().includes(ql) || (qd.length >= 4 && phoneKey(phone).includes(qd));
 }
 
+/** Newest first; rows logged in the same second keep their Sent_Log order (later row first). */
 export function filterRecords(rows, f) {
+  const pos = new Map(rows.map((r, i) => [r, i]));
   return rows.filter((r) =>
     (!f.wid || r.weddingId === f.wid) &&
     (!f.ev || String(r.eventIds || '').split(',').includes(f.ev)) &&
@@ -26,7 +28,7 @@ export function filterRecords(rows, f) {
     (!f.from || (r.ts && localYmd(r.ts) >= f.from)) &&
     (!f.to || (r.ts && localYmd(r.ts) <= f.to)) &&
     matchText(r.guestName, r.phone, f.q || '')
-  ).sort((a, b) => (b.ts ? 1 : 0) - (a.ts ? 1 : 0) || String(b.ts || '').localeCompare(String(a.ts || '')));
+  ).sort((a, b) => (b.ts ? 1 : 0) - (a.ts ? 1 : 0) || String(b.ts || '').slice(0, 19).localeCompare(String(a.ts || '').slice(0, 19)) || pos.get(b) - pos.get(a));
 }
 
 export function countRecords(rows) {
@@ -74,7 +76,9 @@ function heading(f) {
 }
 
 function countsHtml(k) {
-  const list = (o) => Object.entries(o).map(([n, v]) => `${esc(n)}: <b>${v}</b>`).join(' · ') || '–';
+  const ORDER = [...CHANNELS, 'Not recorded', 'Sent', 'Imported (date unknown)', 'Unmarked'];
+  const rank = (n) => (ORDER.includes(n) ? ORDER.indexOf(n) : ORDER.length);
+  const list = (o) => Object.entries(o).sort((a, b) => rank(a[0]) - rank(b[0])).map(([n, v]) => `${esc(n)}: <b>${v}</b>`).join(' · ') || '–';
   return `<div class="stats"><div class="stat"><b>${k.records}</b>records</div><div class="stat"><b>${k.guests}</b>guests sent to</div><div class="stat"><b>${k.people}</b>people</div></div>
   <p class="small">By channel: ${list(k.byChannel)}<br>By action: ${list(k.byAction)}</p>`;
 }

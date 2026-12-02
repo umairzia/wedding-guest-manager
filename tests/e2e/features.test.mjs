@@ -304,7 +304,7 @@ test('Confirmed tab and its printouts', async () => {
 test('Sent records: filters, counts, message, print and CSV', async () => {
   await tab(p, 'sent');
   const t = await waitText(p, '#srres', /^5\s*records\s*3\s*guests sent to\s*11\s*people/);
-  for (const part of ['WhatsApp text: 1', 'WhatsApp with image: 1', 'Printed card: 2']) assert.ok(t.includes(part), part);
+  assert.match(t, /By channel: WhatsApp text: 1 · WhatsApp with image: 1 · Printed card: 2/);
   assert.match(t, /By action: Sent: 4 · Unmarked: 1/);
   await p.selectOption('#srC', 'Printed card');
   await waitText(p, '#srres', /^3\s*records/);
@@ -314,8 +314,10 @@ test('Sent records: filters, counts, message, print and CSV', async () => {
   await waitText(p, '#srres', /^2\s*records/);
   await p.selectOption('#srE', '');
   await p.selectOption('#srW', '');
+  await p.waitForSelector('#srE:disabled');
   await waitText(p, '#srres', /^5\s*records/);
-  assert.ok(await p.isDisabled('#srE'), 'event filter needs one wedding');
+  await p.selectOption('#srW', wid);
+  await p.waitForSelector('#srE:enabled');
   await p.fill('#srQ', '+92 300 0000001');
   await waitText(p, '#srres', /^1\s*records/);
   await p.fill('#srQ', '');
