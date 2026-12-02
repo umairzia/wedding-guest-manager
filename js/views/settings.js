@@ -6,7 +6,7 @@ import * as imp from '../importer.js';
 import * as store from '../store.js';
 import * as sync from '../sync.js';
 import { ui } from '../state.js';
-import { on, toast } from '../ui.js';
+import { modal, on, toast } from '../ui.js';
 import { $, DATE_HINT, esc, fd, fdInput, fdt, parseDate, saveFile, title, todayYmd } from '../util.js';
 
 const rerender = () => window.dispatchEvent(new Event('wgm:render'));
@@ -242,6 +242,12 @@ on('impGo', async () => {
     const first = req.data.weddings[0];
     await sync.syncNow({ full: true });
     if (first && store.wedding(first.id)) ui.cur = first.id;
+    const a = result.added;
+    modal({
+      title: 'Import finished',
+      body: `<p>Added ${a.weddings} wedding(s), ${a.events} events, ${a.guests} guests, ${a.invitations} invitations, ${a.log} Sent_Log rows and ${a.images} image(s) to your Google Sheet.</p>` +
+        (result.skipped.length ? `<p class="mu">Skipped ${result.skipped.length} record(s) that were already in the sheet.</p>` : '')
+    });
   } catch (e) {
     ui.imp = { ...s, step: 'review' };
     alert('The import did not finish: ' + e.message + '\n\nNothing is lost: you can try again. Weddings that did make it into the sheet will show as "Already in the sheet".');

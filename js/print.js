@@ -18,8 +18,7 @@ export function chart(c) {
   const mx = Math.max(1, ...d.map((x) => x.t));
   const T = people(c.invitedAny()), C = people(c.confirmedAny()), p = T ? Math.round((C / T) * 100) : 0;
   return `<div class="chart"><div class="donut" style="background:conic-gradient(#1b7a43 ${p}%,#e8a317 0)"><div>${p}%</div></div>
-  <div class="bars">${d.map((x) => `<div class="bl">${esc(x.n)}: <b>${x.cf}</b> of ${x.t} people</div><div class="br" style="width:${(x.t / mx) * 100}%"><i style="width:${x.t ? (x.cf / x.t) * 100 : 0}%;background:#1b7a43"></i><i style="flex:1;background:#e8a317"></i></div>`).join('')}
-  <div class="legend"><span style="color:#1b7a43">■</span> Confirmed &nbsp;<span style="color:#e8a317">■</span> Awaiting</div></div></div>`;
+  <div class="bars">${d.map((x) => `<div class="bl">${esc(x.n)}: <b>${x.cf}</b> of ${x.t} people</div><div class="br" style="width:${(x.t / mx) * 100}%"><i style="width:${x.t ? (x.cf / x.t) * 100 : 0}%;background:#1b7a43"></i><i style="flex:1;background:#e8a317"></i></div>`).join('')}<div class="legend"><span style="color:#1b7a43">■</span> Confirmed &nbsp;<span style="color:#e8a317">■</span> Awaiting</div></div></div>`;
 }
 
 /** Decorative 2-column address labels for printed cards. */
