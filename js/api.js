@@ -20,7 +20,7 @@ export async function call(action, payload = {}, opts = {}) {
   if (!navigator.onLine) throw new ApiError('offline', 'You are offline.');
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), opts.timeout || 60000);
-  let res;
+  let res, text;
   try {
     res = await fetch(c.url, {
       method: 'POST',
@@ -30,6 +30,7 @@ export async function call(action, payload = {}, opts = {}) {
       redirect: 'follow',
       cache: 'no-store'
     });
+    text = await res.text(); // inside the try, so a stalled answer also times out
   } catch (e) {
     if (e.name === 'AbortError') throw new ApiError('timeout', 'The sheet took too long to answer. It will try again.');
     throw new ApiError(navigator.onLine ? 'network' : 'offline', navigator.onLine
@@ -38,7 +39,6 @@ export async function call(action, payload = {}, opts = {}) {
   } finally {
     clearTimeout(timer);
   }
-  const text = await res.text();
   let j;
   try {
     j = JSON.parse(text);

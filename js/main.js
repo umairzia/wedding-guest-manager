@@ -273,14 +273,14 @@ sync.onChange((kind) => {
 });
 images.setOnLoad(() => requestRender(true));
 
-addEventListener('online', () => { renderStatus(); sync.syncNow(); });
+addEventListener('online', () => { renderStatus(); sync.syncNow({ quiet: true }); });
 addEventListener('offline', () => renderStatus());
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { A.flushTyping(); return; }
-  sync.syncNow();
+  sync.syncNow({ quiet: true });
 });
 addEventListener('pagehide', () => A.flushTyping());
-setInterval(() => { if (!document.hidden) sync.syncNow(); }, 60000);
+setInterval(() => { if (!document.hidden) sync.syncNow({ quiet: true }); }, 60000);
 
 async function refreshSheetInfo() {
   try {
@@ -301,7 +301,7 @@ async function start() {
   render();
   if (conn.get()) {
     send.resumePending();
-    sync.syncNow({ full: true });
+    sync.syncNow({ full: true, quiet: true });
     refreshSheetInfo();
   }
 }

@@ -28,8 +28,12 @@ let logCount = 0;
 let hasSnapshot = false;
 let conflicts = [];
 let notices = [];
+let loud = false;      // someone asked to see this sync (Sync now, or changes to send)
+let waiters = [];      // callers of syncNow() waiting for the current round to finish
 
-export const state = { lastSync: null, error: null, syncing: false, loaded: false };
+// `shown` is true while a sync the person should see is running. Routine checks
+// for changes made elsewhere (every minute, on returning to the app) run quietly.
+export const state = { lastSync: null, error: null, syncing: false, shown: false, loaded: false };
 
 const listeners = new Set();
 export const onChange = (fn) => listeners.add(fn);
@@ -143,21 +147,33 @@ function canMerge(last, op) {
     !(inflight && inflight.has(last.id)) && !op.uploads && !last.uploads && last.seq !== undefined;
 }
 
-export function schedule(ms) {
+export function schedule(ms, quiet = false) {
   clearTimeout(timer);
-  timer = setTimeout(() => syncNow(), ms);
+  timer = setTimeout(() => syncNow({ quiet }), ms);
 }
 
 const retryable = (e) => !['bad_passcode', 'locked', 'no_passcode', 'not_connected', 'old_script', 'setup_needed', 'not_json'].includes(e.code);
 
+/**
+ * Sends waiting changes and fetches the sheet. `quiet: true` is for routine
+ * checks: the status keeps saying "Synced" unless there is something to send.
+ * If a sync is already running, this waits for it (and one more round) to finish.
+ */
 export async function syncNow(opts = {}) {
   if (!api.getConn()) return false;
   if (opts.full) wantFull = true;
-  if (running) { again = true; return false; }
+  if (!opts.quiet) loud = true;
+  if (running) {
+    again = true;
+    if (loud && !state.shown) { state.shown = true; emit('status'); }
+    return new Promise((resolve) => waiters.push(resolve));
+  }
   clearTimeout(timer);
-  if (!navigator.onLine) { state.error = null; emit('status'); return false; }
+  if (!navigator.onLine) { state.error = null; loud = false; emit('status'); finish(false); return false; }
   running = true;
   state.syncing = true;
+  state.shown = loud || !hasSnapshot || queue.length > 0 || !!state.error;
+  loud = false;
   emit('status');
   const batch = takeBatch();
   inflight = new Set(batch.map((o) => o.id));
@@ -181,20 +197,27 @@ export async function syncNow(opts = {}) {
     if (!(e instanceof api.ApiError)) console.error(e);
     if (retryable(e) && e.code !== 'offline') {
       backoff = Math.min(backoff ? backoff * 2 : 5000, 120000);
-      schedule(backoff);
+      schedule(backoff, true);
     }
-  } finally {
-    running = false;
-    inflight = null;
-    state.syncing = false;
-    emit('status');
   }
+  running = false;
+  inflight = null;
   const sentIds = new Set(batch.map((o) => o.id));
-  const more = queue.some((o) => !sentIds.has(o.id));
-  if (ok && (again || more)) schedule(200);
-  else if (again) schedule(1000);
+  const more = ok && queue.some((o) => !sentIds.has(o.id));
+  const followUp = again || more;
+  if (followUp) schedule(ok ? 200 : 1000, !loud);
   again = false;
+  state.syncing = followUp;            // keep showing "Syncing…" across the follow-up round
+  if (!followUp) state.shown = false;
+  emit('status');
+  if (!followUp) finish(ok);
   return ok;
+}
+
+function finish(ok) {
+  const w = waiters;
+  waiters = [];
+  w.forEach((resolve) => resolve(ok));
 }
 
 function takeBatch() {
@@ -310,7 +333,7 @@ export function status() {
   const n = queue.length;
   const waiting = n === 1 ? '1 change waiting' : n + ' changes waiting';
   if (!navigator.onLine) return { kind: 'offline', text: n ? 'Offline · ' + waiting : 'Offline' };
-  if (state.syncing) return { kind: 'syncing', text: 'Syncing…' };
+  if (state.syncing && state.shown) return { kind: 'syncing', text: 'Syncing…' };
   if (state.error) return { kind: 'error', text: 'Sync problem – tap for details' };
   if (n) return { kind: 'waiting', text: waiting };
   if (!state.lastSync) return { kind: 'waiting', text: 'Not synced yet' };

@@ -152,7 +152,7 @@ Everything works as in the old app (Dashboard, Guests, Invitations, Invite list,
 | Status | Meaning |
 |---|---|
 | **Synced** | The device and the sheet match. |
-| **Syncing…** | Sending or fetching changes now. |
+| **Syncing…** | Sending your changes, or syncing because you pressed **Sync now**. (Every minute, and whenever you come back to the app, it also checks the sheet for changes made elsewhere. Those checks run quietly, so the status stays **Synced**.) |
 | **3 changes waiting** | Saved on this device; they reach the sheet within a few seconds. |
 | **Offline · 3 changes waiting** | No internet. Your changes are safe on this device and go to the sheet when you are back online. |
 | **Sync problem – tap for details** | Something needs attention, for example a changed passcode. Tap the status for the reason. |

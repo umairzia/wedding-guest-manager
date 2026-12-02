@@ -3,7 +3,7 @@
 // background, so a new version appears the next time the app is opened.
 // Requests to the Google Apps Script (the sheet) are never cached here.
 
-const CACHE = 'wgm-app-v1';
+const CACHE = 'wgm-app-v2';
 const FONTS = 'wgm-fonts-v1';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/print.css',
