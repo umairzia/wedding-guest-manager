@@ -46,6 +46,15 @@ test('setup creates every tab with frozen, plain-English headers and is safe to 
   assert.equal(t.g.drive.folders.size, 1, 'one images folder');
 });
 
+test('setup run by an editor keeps the owner\'s images folder', () => {
+  const t = fresh();
+  const id = t.g.props.get('IMAGE_FOLDER_ID');
+  t.g.drive.folders.delete(id); // an editor cannot open the owner's folder
+  const msg = t.g.context.setup();
+  assert.match(msg, /kept as set up by the sheet owner/);
+  assert.equal(t.g.props.get('IMAGE_FOLDER_ID'), id);
+});
+
 test('wrong passcode returns nothing, and 10 wrong tries lock the script', () => {
   const t = fresh();
   const bad = t.g.post({ action: 'sync', passcode: 'nope', ops: [] });

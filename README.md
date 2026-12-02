@@ -19,7 +19,7 @@ The app keeps a copy on each device, so it opens and works without internet. Cha
 1. [What you need](#what-you-need)
 2. [Set up the Google Sheet](#1-create-the-google-sheet) (steps 1–5, about 15 minutes, once)
 3. [Publish the app on GitHub Pages](#6-publish-the-app-on-github-pages) (step 6, once)
-4. [Connect the laptop and the iPad](#7-connect-the-laptop) (steps 7–8)
+4. [Connect the laptop and the iPad](#7-connect-the-laptop) (steps 7–8), and [sharing with other people](#sharing-with-other-people)
 5. [Import your records from the old app](#9-import-your-records-from-the-old-app) (step 9)
 6. [Using the app day to day](#using-the-app-day-to-day)
 7. [Reading and editing the sheet](#reading-and-editing-the-sheet)
@@ -107,21 +107,29 @@ That address is the app. GitHub Pages publishes the **main** branch, so the new 
 ## 7. Connect the laptop
 
 1. Open **https://umairzia.github.io/wedding-guest-manager/** in Chrome.
-2. Paste the **Web app URL** from step 5, type the **passcode**, and name the device **Laptop**. Click **Connect**.
+2. In **Setup link**, paste the **Web app URL** from step 5. Type the **passcode**, and for the name type **Laptop**. Click **Connect**.
 3. The status at the top right should say **Synced**.
 
 To install it like an app on the laptop (optional): in Chrome's address bar, click the install icon (a screen with a down arrow), then **Install**.
 
+**The setup link.** Once one device is connected, the easiest way to connect any other device, or another person, is the setup link. In the app, go to **Settings › This device › Setup link for another device**. It's the app's address with your connection added to the end (`…/wedding-guest-manager/#setup=…`). Whoever opens it only has to type the passcode and their name. Send the passcode separately, for example by WhatsApp or phone. The part after `#` stays on the device; browsers don't send it to GitHub.
+
 ## 8. Add the app to the iPad Home Screen and connect
 
-1. On the iPad, open **Safari** and go to **https://umairzia.github.io/wedding-guest-manager/**.
+1. On the iPad, open the **setup link** in **Safari**. The easiest way is to email or message it to yourself and tap it on the iPad.
 2. Tap the **Share** button (square with an arrow), then **Add to Home Screen**, then **Add**.
 3. Close Safari and open **Shaadi Guests** from the Home Screen.
-4. Paste the web app URL, type the passcode, and name the device **iPad**. Tap **Connect**.
+4. Type the passcode, and for the name type **iPad**. Tap **Connect**.
 
-**Important:** connect from the Home Screen app, not from a Safari tab. On the iPad, the Home Screen app keeps its own storage, separate from Safari's.
+**Important:** connect from the Home Screen app, not from a Safari tab. On the iPad and iPhone, the Home Screen app keeps its own storage, separate from Safari's. The app shows this reminder when it's opened in Safari.
 
-Tip for getting the long URL onto the iPad: send it to yourself in a private note or message, then copy and paste.
+On an **Android** phone: open the setup link in Chrome, connect, then tap **⋮ › Add to Home screen** (or **Install app**). The Home Screen icon shares Chrome's storage, so it is already connected.
+
+## Sharing with other people
+
+1. In the Google Sheet, click **Share**, add their Google account, and choose **Editor**. Editors can read and correct records directly in the sheet; the app picks up their changes at the next sync.
+2. Send them the setup link (step 7), and the passcode separately.
+3. Ask them to leave the **Wedding app** menu in the sheet alone. It is only for setting up the sheet and the passcode. (If an editor does run **Set up or repair the sheet**, it only adds missing tabs or columns. It keeps your images folder.)
 
 ## 9. Import your records from the old app
 
@@ -215,6 +223,7 @@ You can use the iPad and laptop at the same time.
 - You can add your own columns (for example, **Notes**). The app finds columns by their header name and leaves yours alone. Please don't rename the existing headers.
 - You can type a new guest straight into **Guests** (fill in Wedding ID, Name and Members); the app gives it a Guest ID at the next sync.
 - Header rows are protected with a warning, so you are asked before changing them by accident.
+- Mark invitations as sent in the app rather than typing **Yes** in the sheet. The app also adds the Sent_Log record; typing in the sheet doesn't.
 - **File › Version history** in Google Sheets lets you see or restore earlier versions of the whole sheet.
 - Please don't edit or delete rows in **Sent_Log**; it is your history.
 

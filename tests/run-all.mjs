@@ -11,6 +11,7 @@ const files = [
   'e2e/import-parity.test.mjs',
   'e2e/features.test.mjs',
   'e2e/devices.test.mjs',
+  'e2e/setup-link.test.mjs',
   'e2e/layout.test.mjs',
   'e2e/perf.test.mjs'
 ];

@@ -1005,10 +1005,18 @@ function setup() {
       target.protect().setDescription(label).setWarningOnly(true);
     }
   });
-  var folder = imageFolder_();
-  var hasPass = !!PropertiesService.getScriptProperties().getProperty('PASSCODE');
-  var msg = 'Setup complete. ' + (notes.length ? notes.join('. ') + '. ' : '') +
-    'Images folder in Drive: "' + folder.getName() + '". ' +
+  // The images folder belongs to the sheet's owner. If someone else runs setup
+  // (an editor), keep the owner's folder rather than making a new one in their Drive.
+  var props = PropertiesService.getScriptProperties();
+  var folderNote;
+  if (props.getProperty('IMAGE_FOLDER_ID')) {
+    try { folderNote = 'Images folder in Drive: "' + DriveApp.getFolderById(props.getProperty('IMAGE_FOLDER_ID')).getName() + '". '; }
+    catch (err) { folderNote = 'Images folder: kept as set up by the sheet owner. '; }
+  } else {
+    folderNote = 'Images folder in Drive: "' + imageFolder_().getName() + '". ';
+  }
+  var hasPass = !!props.getProperty('PASSCODE');
+  var msg = 'Setup complete. ' + (notes.length ? notes.join('. ') + '. ' : '') + folderNote +
     (hasPass ? 'A passcode is set.' : 'Next: set a passcode (Wedding app > Set or change passcode).');
   Logger.log(msg);
   try { ss.toast(msg, 'Wedding Guest Manager', 10); } catch (err) { /* run from the editor */ }

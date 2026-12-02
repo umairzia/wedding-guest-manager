@@ -144,7 +144,9 @@ export function render() {
   if (!conn.get()) {
     renderHeader([]);
     nav.hidden = true;
+    const kept = lastKey === 'connect' ? capture() : null; // keep what was typed if connecting failed
     v.innerHTML = connect();
+    if (kept) restore(kept);
     lastKey = 'connect';
     return;
   }

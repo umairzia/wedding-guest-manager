@@ -55,7 +55,8 @@ function deviceCard() {
   <p>Connected sheet: ${info && info.sheetUrl ? `<a href="${esc(info.sheetUrl)}" target="_blank" rel="noopener">${esc(info.sheetName)}</a>` : '<span class="mu">checking…</span>'}<br>
   Last synced: <span id="devLast">${sync.state.lastSync ? fdt(sync.state.lastSync) : 'not yet'}</span> · Changes waiting: <span id="devWait">${sync.pendingCount()}</span></p>
   <label for="np">New passcode (only if you changed it in the sheet)</label><div class="inl"><input type="password" id="np" autocomplete="off"><button data-act="newPass">Save passcode</button></div>
-  <p><button class="p" data-act="syncNow">Sync now</button> <button class="d" data-act="disconnect">Disconnect this device</button></p></div>`;
+  <p><button class="p" data-act="syncNow">Sync now</button> <button data-act="copySetup">Setup link for another device</button> <button class="d" data-act="disconnect">Disconnect this device</button></p>
+  <p class="mu small">The setup link connects another device or person to this sheet. They also need the passcode, so send that separately.</p></div>`;
 }
 
 on('devName', async (el) => {
@@ -63,6 +64,16 @@ on('devName', async (el) => {
   if (!v) { el.value = conn.get().device; return; }
   await conn.save({ ...conn.get(), device: v });
   toast('Device name saved');
+});
+
+on('copySetup', async () => {
+  const link = conn.setupLinkFor((conn.get() || {}).url);
+  let copied = false;
+  try { await navigator.clipboard.writeText(link); copied = true; } catch (e) { /* show it instead */ }
+  modal({
+    title: 'Setup link',
+    body: `<p>${copied ? 'Copied. ' : ''}Send this link to the person (or open it on the other device). They will also need the passcode: send that separately.</p><textarea rows="4" readonly onclick="this.select()">${esc(link)}</textarea>`
+  });
 });
 
 on('theme', (el) => {

@@ -1,27 +1,35 @@
 import * as conn from '../conn.js';
 import * as sync from '../sync.js';
 import { on } from '../ui.js';
-import { $, esc } from '../util.js';
+import { $, esc, isIOS } from '../util.js';
 
 let msg = '';
 let busy = false;
 
+const standalone = () => navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+
 export function connect() {
-  return `<div class="card connect"><h2>Connect to your Google Sheet</h2>
-  <p>Do this once on each device. The README in the GitHub repository explains where to find the web app URL and how to set the passcode.</p>
-  <label for="cu">Web app URL (ends with /exec)</label><input type="text" id="cu" data-keep inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec">
+  const setupUrl = conn.fromSetupLink(location.href);
+  const iosBrowser = isIOS() && !standalone();
+  return `<div class="card connect"><h2>Welcome to Wedding Guest Manager</h2>
+  ${iosBrowser ? `<div class="card warnc"><b>On iPad or iPhone, first add the app to your Home Screen:</b><ol><li>Tap the Share button (a square with an arrow pointing up).</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Close Safari and open the <b>Shaadi Guests</b> icon. Connect there.</li></ol></div>` : ''}
+  ${setupUrl
+    ? '<p class="okmsg">✓ Your setup link has been recognised. Just type the passcode and your name.</p>'
+    : `<p>Open the setup link you were sent, or paste it here.</p>
+  <label for="cu">Setup link</label><input type="text" id="cu" data-keep inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste the setup link">`}
   <label for="cp">Passcode</label><input type="password" id="cp" data-keep autocomplete="current-password">
-  <label for="cd">Name of this device (shown in the sheet, e.g. iPad or Laptop)</label><input type="text" id="cd" data-keep placeholder="iPad">
+  <label for="cd">Your name and this device (for example: Ali iPad)</label><input type="text" id="cd" data-keep>
   <p><button class="p" data-act="doConnect" ${busy ? 'disabled' : ''}>${busy ? 'Connecting…' : 'Connect'}</button></p>
-  ${msg ? `<p class="err" role="alert">${esc(msg)}</p>` : ''}
-  <p class="mu small">On the iPad, add the app to your Home Screen first and connect from there: the Home Screen app keeps its own data, separate from Safari.</p></div>`;
+  ${msg ? `<p class="err" role="alert">${esc(msg)}</p>` : ''}</div>`;
 }
 
 on('doConnect', async () => {
-  const c = { url: $('#cu').value.trim(), passcode: $('#cp').value, device: $('#cd').value.trim() };
-  if (!conn.validUrl(c.url)) { msg = 'That does not look like an Apps Script web app URL. It starts with https://script.google.com/macros/s/ and ends with /exec.'; done(); return; }
-  if (!c.passcode) { msg = 'Enter the passcode.'; done(); return; }
-  if (!c.device) { msg = 'Give this device a name, for example iPad or Laptop.'; done(); return; }
+  const typed = $('#cu') ? $('#cu').value.trim() : '';
+  const url = conn.fromSetupLink(location.href) || conn.fromSetupLink(typed) || typed;
+  const c = { url, passcode: $('#cp').value, device: $('#cd').value.trim() };
+  if (!conn.validUrl(c.url)) { msg = 'That link was not recognised. Please open the setup link you were sent, or copy and paste all of it.'; done(); return; }
+  if (!c.passcode) { msg = 'Please type the passcode.'; done(); return; }
+  if (!c.device) { msg = 'Please type your name and device, for example: Ali iPad.'; done(); return; }
   busy = true; msg = ''; done();
   try {
     await conn.test(c);
