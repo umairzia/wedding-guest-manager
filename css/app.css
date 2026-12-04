@@ -70,7 +70,7 @@ main.lay nav:after { content: "\2740 \273f \2741"; color: var(--gold); text-alig
 }
 @media (min-width: 1100px) { main.lay { max-width: 1280px; } .top { max-width: 1280px; } main.lay nav { width: 200px; } }
 @media (min-width: 701px) and (max-width: 1000px) { main.lay nav { width: 150px; } }
-footer { text-align: center; color: var(--mu); font-size: .85rem; padding: 18px max(16px, env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left)); }
+main { padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
 
 /* Controls */
 button, select, input, textarea { font: inherit; color: var(--tx); }

@@ -15,10 +15,11 @@ const modalText = async () => (await p.textContent('#modal')).replace(/\s+/g, ' 
 const clickModal = (label) => p.click(`#modal button:has-text("${label}")`);
 const lastDialog = () => p.dialogs[p.dialogs.length - 1];
 
-test('header, footer and welcome screen', async () => {
+test('header and welcome screen, no footer credit', async () => {
   d = await device(env, 'Laptop');
   p = d.page;
-  assert.equal(await text(p, 'footer'), 'Developed By Ayyaz Masood Khan');
+  assert.equal(await p.$('footer'), null);
+  assert.doesNotMatch(await p.textContent('body'), /Developed By/);
   assert.equal(await text(p, 'h1'), 'Wedding Guest Manager');
   assert.equal(await text(p, '#nw'), 'New wedding');
   assert.equal(await text(p, '#sv'), 'Sync now');
